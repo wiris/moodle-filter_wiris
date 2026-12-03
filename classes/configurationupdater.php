@@ -108,17 +108,15 @@ class filter_wiris_configurationupdater implements com_wiris_plugin_configuratio
         return ($param == 1 || $param == "true");
     }
 
-    // @codingStandardsIgnoreStart
-    // Can't change implemented interface method name.
     /**
      * Updates the configuration settings.
+     *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
      *
      * @param array $configuration The configuration settings to be updated.
      * @return void
      */
-    public function updateConfiguration(&$configuration)
-    {
-        // @codingStandardsIgnoreEnd
+    public function updateConfiguration(&$configuration) { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         global $CFG;
 
         // Old configuration.ini.
@@ -184,7 +182,8 @@ class filter_wiris_configurationupdater implements com_wiris_plugin_configuratio
             $configuration['wirisproxy_password'] = $proxypassenabled ? $CFG->proxypassword : null;
         }
 
-        if ($scriptname == 'showimage.php') { // Minimal conf showing images.
+        // Minimal conf showing images.
+        if ($scriptname == 'showimage.php') {
             if (optional_param('refererquery', null, PARAM_RAW) != null) {
                 $refererquery = implode('&', explode('/', optional_param('refererquery', null, PARAM_RAW)));
                 $configuration['wirisreferer'] = $CFG->wwwroot . $refererquery;

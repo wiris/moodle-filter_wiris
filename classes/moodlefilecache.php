@@ -60,12 +60,10 @@ class moodlefilecache {
 
     /**
      * Deletes all the data in the cache.
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
      * @throws moodle_exception failing purgue the cache.
      */
-    // @codingStandardsIgnoreStart
-    public function deleteAll()
-    {
-        // @codingStandardsIgnoreEnd
+    public function deleteAll() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         if (!$this->cache->purgue()) {
             throw new moodle_exception(get_string('errordeletingcache', 'filter_wiris', $this->area), $this->module);
         }

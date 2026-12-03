@@ -258,9 +258,11 @@ class filter_wiris_pluginwrapper {
                     return $plugin;
                 }
             } else if ($editor == 'tinymce') {
-                if ($CFG->version >= 2012120300) { // Location for Moodle 2.4 onwards .
+                // Location for Moodle 2.4 onwards.
+                if ($CFG->version >= 2012120300) {
                     $relativepath = '/lib/editor/tinymce/plugins/tiny_mce_wiris/tinymce';
-                } else { // Location for Moodle < 2.4 .
+                } else {
+                    // Location for Moodle < 2.4.
                     require_once($CFG->dirroot . '/lib/editor/tinymce/lib.php');
                     $tiny = new tinymce_texteditor();
                     $tinyversion = $tiny->version;
@@ -339,9 +341,11 @@ class filter_wiris_pluginwrapper {
                     $plugins['atto']['release'] = isset($plugin->release) ? $plugin->release : '';
                 }
             } else if ($editor == 'tinymce') {
-                if ($CFG->version >= 2012120300) { // Location for Moodle 2.4 onwards.
+                // Location for Moodle 2.4 onwards.
+                if ($CFG->version >= 2012120300) {
                     $relativepath = '/lib/editor/tinymce/plugins/tiny_mce_wiris/tinymce';
-                } else { // Location for Moodle < 2.4.
+                } else {
+                    // Location for Moodle < 2.4.
                     require_once($CFG->dirroot . '/lib/editor/tinymce/lib.php');
                     $tiny = new tinymce_texteditor();
                     $tinyversion = $tiny->version;

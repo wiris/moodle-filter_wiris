@@ -116,10 +116,17 @@ class filter_wiris_paramsprovider implements com_wiris_plugin_api_ParamsProvider
     public function getrenderparameters($configuration) {
         $this->wrap->stop();
         $renderparams = [];
-        // Can't change EDITOR_PARAMETER_LIST variable name so at this point condingStandars should be disabled.
-        // @codingStandardsIgnoreStart
-        $renderparameterlist = explode(",", $configuration->getProperty(com_wiris_plugin_api_ConfigurationKeys::$EDITOR_PARAMETERS_LIST, com_wiris_plugin_api_ConfigurationKeys::$EDITOR_PARAMETERS_DEFAULT_LIST));
-        // @codingStandardsIgnoreEnd
+        // Can't change EDITOR_PARAMETER_LIST variable name so at this point lint should be disabled and then re-enabled.
+        // phpcs:disable moodle.NamingConventions.ValidVariableName.VariableNameLowerCase
+        // phpcs:disable moodle.NamingConventions.ValidVariableName.VariableNameUnderscore
+        $editorparameterslist = com_wiris_plugin_api_ConfigurationKeys::$EDITOR_PARAMETERS_LIST;
+        $editorparametersdefaultlist = com_wiris_plugin_api_ConfigurationKeys::$EDITOR_PARAMETERS_DEFAULT_LIST;
+        // phpcs:enable moodle.NamingConventions.ValidVariableName.VariableNameLowerCase
+        // phpcs:enable moodle.NamingConventions.ValidVariableName.VariableNameUnderscore
+        $renderparameterlist = explode(
+            ",",
+            $configuration->getProperty($editorparameterslist, $editorparametersdefaultlist)
+        );
         $i = null;
         foreach ($renderparameterlist as $key) {
             if ($renderparam = optional_param($key, false, PARAM_RAW)) {

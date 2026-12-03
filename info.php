@@ -513,7 +513,8 @@ end_table($instalationresult);
 
 
 // Footer information.
-$solutionlink = 'https://docs.wiris.com/mathtype/en/mathtype-for-lms/mathtype-for-moodle.html#install-mathtype-for-moodle?utm_source=moodle&utm_medium=referral';
+$solutionlink = 'https://docs.wiris.com/mathtype/en/mathtype-for-lms/' .
+    'mathtype-for-moodle.html#install-mathtype-for-moodle?utm_source=moodle&utm_medium=referral';
 
 // Warning information.
 echo html_writer::end_tag('p') . get_string('versionmustbethesame', 'filter_wiris') . html_writer::end_tag('p');
