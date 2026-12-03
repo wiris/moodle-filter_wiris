@@ -116,7 +116,7 @@ class filter_wiris_configurationupdater implements com_wiris_plugin_configuratio
      * @param array $configuration The configuration settings to be updated.
      * @return void
      */
-    public function updateConfiguration(&$configuration) { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
+    public function updateConfiguration(&$configuration) { // phpcs:ignore moodle.NamingConventions.ValidFunctionName
         global $CFG;
 
         // Old configuration.ini.

@@ -47,7 +47,7 @@ class filter_wiris_accessprovider implements com_wiris_util_sys_AccessProvider {
      *
      * Naming convention ignored in linting because it can't change the implemented interface method name.
      */
-    function requireAccess() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod.
+    public function requireAccess() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         // Moodle require_login() method.
         require_login();
         // Not logged in: require_login throws and exception or exit so if we reach this point
@@ -60,6 +60,6 @@ class filter_wiris_accessprovider implements com_wiris_util_sys_AccessProvider {
      *
      * Naming convention ignored in linting because it can't change the implemented interface method name.
      */
-    function isEnabled() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod.
+    public function isEnabled() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
     }
 }
