@@ -19,6 +19,9 @@ class com_wiris_plugin_impl_ConfigurationImpl implements com_wiris_plugin_api_Co
 			unset($value,$key);
 		}
 	}
+	public function isPublicConfigurationKey($key) {
+		return "wirispluginperformance" === $key || "wiriseditormathmlattribute" === $key || "wiriscustomheaders" === $key;
+	}
 	public function getJsonConfiguration($configurationKeys) {
 		$configurationKeysArray = _hx_explode(",", $configurationKeys);
 		$iterator = $configurationKeysArray->iterator();
@@ -27,6 +30,11 @@ class com_wiris_plugin_impl_ConfigurationImpl implements com_wiris_plugin_api_Co
 		$thereIsNullValue = false;
 		while($iterator->hasNext()) {
 			$key = $iterator->next();
+			if(!$this->isPublicConfigurationKey($key)) {
+				$jsonOutput->set("status", "warning");
+				$jsonOutput->set("result", new Hash());
+				return com_wiris_util_json_JSon::encode($jsonOutput);
+			}
 			$value = $this->getProperty($key, "null");
 			if($value === "null") {
 				$thereIsNullValue = true;
