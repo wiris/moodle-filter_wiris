@@ -44,12 +44,10 @@ class filter_wiris_accessprovider implements com_wiris_util_sys_AccessProvider {
      * This method is called before all service. We use it as a wrapper to call
      * Moodle require_login() method. Any WIRIS service can't be called without a
      * login.
+     *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
      */
-
-    // @codingStandardsIgnoreStart
-    function requireAccess()
-    {
-        // @codingStandardsIgnoreEnd
+    public function requireAccess() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         // Moodle require_login() method.
         require_login();
         // Not logged in: require_login throws and exception or exit so if we reach this point
@@ -59,10 +57,9 @@ class filter_wiris_accessprovider implements com_wiris_util_sys_AccessProvider {
 
     /**
      * Not implemented.
+     *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
      */
-    // @codingStandardsIgnoreStart
-    function isEnabled()
-    {
-        // @codingStandardsIgnoreEnd
+    public function isEnabled() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
     }
 }

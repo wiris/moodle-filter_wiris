@@ -67,12 +67,12 @@ class moodledbcache {
 
     /**
      * Deletes all the data in the cache.
+     *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
+     *
      * @throws Error on unexpected exception.
      */
-    // @codingStandardsIgnoreStart
-    public function deleteAll()
-    {
-        // @codingStandardsIgnoreEnd
+    public function deleteAll() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         global $DB;
         $DB->delete_records($this->cachetable, null);
     }

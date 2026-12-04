@@ -30,7 +30,6 @@
 
 namespace filter_wiris;
 
-
 defined('MOODLE_INTERNAL') || die();
 
 // Import all available 'subfilters'.
