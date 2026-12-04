@@ -18,4 +18,25 @@ $pluginBuilder->addCorsHeaders($res, $origin);
 
 header('Content-Type: application/json');
 
+// Given the endpoint is accessible through the browser,
+// only expose accepted and risk free keys.
+$publicVariableKeys = array(
+    'wirispluginperformance',
+    'wiriseditormathmlattribute',
+    'wiriscustomheaders'
+);
+
+if (!is_string($variablekeys)) {
+    echo '{"status":"warning","result":{}}';
+    exit();
+}
+
+$requestedVariableKeys = explode(',', $variablekeys);
+foreach ($requestedVariableKeys as $key) {
+    if (!in_array($key, $publicVariableKeys, true)) {
+        echo '{"status":"warning","result":{}}';
+        exit();
+    }
+}
+
 echo $pluginBuilder->getConfiguration()->getJsonConfiguration($variablekeys);

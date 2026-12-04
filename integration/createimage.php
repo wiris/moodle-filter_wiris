@@ -1,5 +1,8 @@
 <?php
 // ${license.statement}
+header('Content-Type: text/plain; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+
 require_once ('pluginbuilder.php');
 
 $provider = $pluginBuilder->getCustomParamsProvider();

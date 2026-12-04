@@ -299,7 +299,7 @@ class com_wiris_plugin_impl_RenderImpl implements com_wiris_plugin_api_Render{
 		$rparam = "";
 		if($provider->getParameter("refererquery", null) !== null) {
 			$refererquery = $provider->getParameter("refererquery", "");
-			$rparam = "&refererquery=" . $refererquery;
+			$rparam = "&refererquery=" . com_wiris_util_type_UrlUtils::urlComponentEncode($refererquery);
 		}
 		if($output !== null) {
 			$output["role"] = "math";
