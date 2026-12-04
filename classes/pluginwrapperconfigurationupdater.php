@@ -43,21 +43,27 @@ class filter_wiris_pluginwrapperconfigurationupdater implements com_wiris_plugin
         $this->customconfig = $config;
     }
 
-    // @codingStandardsIgnoreStart
-    // Can't change implemented interface method name.
     /**
      * Updates the configuration array with custom configuration values.
      *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
      * @param array $configuration The configuration array to be updated.
      * @return void
      */
-    public function updateConfiguration(&$configuration)
-    {
+    public function updateConfiguration(&$configuration) { // phpcs:ignore moodle.NamingConventions.ValidFunctionName
         if (isset($this->customconfig)) {
             foreach ($this->customconfig as $key => $value) {
                 $configuration[$key] = $value;
             }
         }
     }
-    public function init($obj) {}
+
+    /**
+     * Initializes the updater.
+     *
+     * @param mixed $obj The object to initialize.
+     * @return void
+     */
+    public function init($obj) {
+    }
 }

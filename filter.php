@@ -23,6 +23,7 @@
  * @copyright  2023 WIRIS Europe (Maths for more S.L)
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 defined('MOODLE_INTERNAL') || die();
 
 // Moodle versions before 4.5 use the legacy global base class.

@@ -70,12 +70,11 @@ class moodledbjsoncache {
     /**
      * Deletes all the data in the cache.
      *
+     * Naming convention ignored in linting because it can't change the implemented interface method name.
+     *
      * @throws moodle_exception failing purgue the cache.
      */
-    // @codingStandardsIgnoreStart
-    public function deleteAll()
-    {
-        // @codingStandardsIgnoreEnd
+    public function deleteAll() { // phpcs:ignore moodle.NamingConventions.ValidFunctionName.LowercaseMethod
         global $DB;
         $DB->delete_records($this->cachetable, null);
     }
@@ -193,14 +192,16 @@ class moodledbjsoncache {
                 }
                 throw $ex;
             }
-        } else { // Exists the row in db.
+        } else {
+            // Row exists in db.
             $jsonfield = $this->jsonfield;
             $record = $DB->get_record($this->cachetable, [$this->keyfield => $parsedkey]);
 
             if (strpos($key, '.txt') === false) {
                 $record->$jsonfield = $bytevalue;
                 $DB->update_record($this->cachetable, $record);
-            } else {  // ... .txt otherwise.
+            } else {
+                // For .txt files store value in alt field.
                 $record->alt = $bytevalue;
                 $DB->update_record($this->cachetable, $record);
             }
