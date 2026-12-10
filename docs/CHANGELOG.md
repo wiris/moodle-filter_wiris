@@ -5,6 +5,10 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## v8.12.1 - 10 dec. 2026
+
+- fix: Resolve security issues from the IS.
+
 ## v8.12.0 - 09 nov. 2026
 
 - fix: Improve security.
